@@ -1,0 +1,7 @@
+name = "dw-finance-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APP_ORIGIN = "https://amosceaf.github.io"
