@@ -3,7 +3,7 @@ import { cors } from "hono/cors";
 import { neon } from "@neondatabase/serverless";
 
 const app = new Hono();
-const sqlFor = (env) => neon(env.DATABASE_URL);
+const sqlFor = (env) => { const url = new URL(env.DATABASE_URL); url.pathname = "/dw_finance"; return neon(url.toString()); };
 const encoder = new TextEncoder();
 const json = (c, data, status=200) => c.json(data,status);
 const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
