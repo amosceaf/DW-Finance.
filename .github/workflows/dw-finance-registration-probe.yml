@@ -1,0 +1,21 @@
+name: DW Finance registration probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dw-finance-registration-probe.yml"
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live database connection
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error https://dw-finance.pages.dev/api/health
+      - name: Test real registration endpoint
+        run: |
+          set -euo pipefail
+          response=$(curl --silent --show-error --write-out "\\n%{http_code}" --request POST https://dw-finance.pages.dev/api/auth/register --header "Content-Type: application/json" --data '{"fullName":"DW Finance Verification","companyName":"DW Finance Verification","email":"dwfinance.verification.20261213@invalid.example","password":"Test-DWFinance-2026!"}')
+          printf '%s\\n' "$response"
+          status=$(printf '%s' "$response" | tail -n1)
+          test "$status" = "201"
