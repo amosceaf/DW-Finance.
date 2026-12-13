@@ -15,3 +15,5 @@ Application SaaS de gestion financière pour les entreprises en Côte d'Ivoire.
 4. Définir l'URL de l'API dans `assets/config.js`.
 
 Ne jamais placer `DATABASE_URL` ou `JWT_SECRET` dans le frontend.
+
+Publication web : https://dw-finance.pages.dev
