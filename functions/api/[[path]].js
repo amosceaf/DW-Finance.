@@ -37,6 +37,10 @@ export async function onRequest({ request }) {
       "access-control-expose-headers"
     ]) responseHeaders.delete(name);
     responseHeaders.set("Cache-Control", "no-store");
+    responseHeaders.set("X-Content-Type-Options", "nosniff");
+    responseHeaders.set("X-Frame-Options", "DENY");
+    responseHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    responseHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
