@@ -35,3 +35,7 @@
 @media(max-width:390px){.insight-item{padding:2px 5px}.insight-item strong{font-size:10px}.insight-item small{font-size:7px}}
 
 .muted-cell{display:block;margin-top:3px;color:#8492a0;font-size:11px;font-weight:500}.field select{width:100%;min-height:44px;border:1px solid #dce3ea;border-radius:10px;padding:10px 12px;background:#fff;color:#10243a;font:inherit}.theme-dark .field select{background:#14283d;color:#f4f7fa;border-color:#34495d}
+
+/* Actions distinctes pour les entrées et sorties */
+.welcome-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.welcome-actions{width:100%}.welcome-actions .btn{flex:1;min-width:145px}}
