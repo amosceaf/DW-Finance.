@@ -17,3 +17,4 @@ Application SaaS de gestion financière pour les entreprises en Côte d'Ivoire.
 Ne jamais placer `DATABASE_URL` ou `JWT_SECRET` dans le frontend.
 
 Publication web : https://dw-finance.pages.dev
+
