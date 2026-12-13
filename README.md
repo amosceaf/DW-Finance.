@@ -3,13 +3,13 @@
 Application SaaS de gestion financière pour les entreprises en Côte d'Ivoire.
 
 ## Architecture
-- Frontend statique responsive : GitHub Pages.
+- Frontend statique responsive : Cloudflare Pages.
 - API backend : Cloudflare Workers (Hono).
 - Base de données : PostgreSQL sur Neon.
 - Monnaie : FCFA (XOF). Première version sans TVA ni taxes.
 
 ## Déploiement
-1. Publier la racine du dépôt avec GitHub Pages.
+1. Le frontend est publié sur Cloudflare Pages depuis la branche `main`.
 2. Dans `backend/`, installer les dépendances puis déployer le Worker avec Wrangler.
 3. Configurer les secrets Worker : `DATABASE_URL`, `JWT_SECRET`, `APP_ORIGIN`.
 4. Définir l'URL de l'API dans `assets/config.js`.
