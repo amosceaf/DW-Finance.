@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DW Finance</title>
+  <defs>
+    <linearGradient id="dw" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35D6A5"/><stop offset="1" stop-color="#27B9D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="#10243A"/>
+  <path d="M13 17h12c9 0 15 6 15 15s-6 15-15 15H13V17Z" fill="none" stroke="url(#dw)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m34 20 8 26 8-18 8 18 5-26" fill="none" stroke="#F7FCFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
