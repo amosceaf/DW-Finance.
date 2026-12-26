@@ -81,3 +81,79 @@ body{background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
 body[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;--bg:#0B1118;--white:#121D28;--ink:#E8F0F5;--muted:#9BAAB6;--line:#263543;--card-shadow:0 14px 34px rgba(0,0,0,.2);background:var(--bg);color:var(--ink)}
 html[data-theme="dark"] .sidebar{background:#070D13}html[data-theme="dark"] .topbar{background:#101A24;border-color:var(--line)}html[data-theme="dark"] .card{background:var(--white);border-color:var(--line)}html[data-theme="dark"] .page-section h1,html[data-theme="dark"] .page-section h2,html[data-theme="dark"] .metric-value,html[data-theme="dark"] .balance-value{color:var(--ink)!important}html[data-theme="dark"] .table-wrap th{background:#172431;color:#AAB9C5}html[data-theme="dark"] td{border-color:var(--line);color:var(--ink)}html[data-theme="dark"] .modal{background:#121D28;color:var(--ink)}html[data-theme="dark"] .modal input,html[data-theme="dark"] .modal select,html[data-theme="dark"] .modal textarea,html[data-theme="dark"] .search{background:#0B151F;color:var(--ink);border-color:var(--line)}html[data-theme="dark"] .btn-light,html[data-theme="dark"] .btn-outline{background:#1A2A38;color:var(--ink);border-color:#304454}html[data-theme="dark"] .language-select{background:#152330;color:var(--ink);border-color:var(--line)}html[data-theme="dark"] .status{background:#1B3B35;color:#8AE0BE}html[data-theme="dark"] .chart-point-income,html[data-theme="dark"] .chart-point-expense{fill:#121D28}
 @media(max-width:700px){.cash-account-grid{grid-template-columns:1fr}.doc-item-head,.doc-item{grid-template-columns:minmax(90px,1fr) 54px minmax(85px,100px) 30px;gap:5px}.doc-item input{padding:0 5px;font-size:12px}.doc-item-head{font-size:9px}.settings-row{align-items:flex-start;flex-direction:column}.settings-row select{width:100%}.top-actions{gap:5px}.language-select{height:33px}.chart-area{min-height:190px}}
+
+/* Responsive mobile pass — DW Finance */
+html,body{max-width:100%;overflow-x:hidden}
+#app{width:100%;min-width:0}
+#app .main{min-width:0;width:100%;max-width:100%}
+#app .content{min-width:0;width:100%}
+#app .page-section,#app .card,#app .chart-card,#app .analytics-grid>*{min-width:0;max-width:100%}
+#app .table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#app table{min-width:620px}
+#app input,#app select,#app textarea{max-width:100%;min-width:0}
+#app .modal-backdrop{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#app .modal{width:min(520px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#app .doc-items{max-width:100%;overflow-x:auto}
+#app .doc-item-head,#app .doc-item{min-width:300px}
+#app .topbar{min-width:0;gap:10px}
+#app .topbar>div:first-child{min-width:0}
+#app .page-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .top-actions{min-width:0;flex:0 1 auto;gap:7px}
+#app .top-actions>*{flex:0 0 auto}
+@media(max-width:700px){
+ #app{display:block;min-height:100svh;overflow:visible}
+ #app .sidebar{width:min(280px,86vw);max-width:86vw;padding:22px 16px;gap:25px;overflow-y:auto;overscroll-behavior:contain}
+ #app .sidebar.open{transform:translateX(0)}
+ #app .main{width:100%;min-height:100svh;height:auto;overflow:visible}
+ #app .topbar{position:sticky;top:0;z-index:12;height:62px;padding:0 10px;justify-content:space-between}
+ #app .topbar>div:first-child{gap:8px!important;flex:1 1 auto}
+ #app .mobile-menu{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--white);touch-action:manipulation}
+ #app .page-title{font-size:clamp(13px,3.8vw,16px)}
+ #app .top-actions{gap:5px}
+ #app .top-actions .btn{padding:8px 9px;font-size:11px}
+ #app #userAvatar{display:none}
+ #app .language-select{height:32px;padding:0 5px;font-size:11px}
+ #app .content{padding:19px 12px 32px}
+ #app .welcome{align-items:stretch;flex-direction:column;gap:14px;margin-bottom:18px}
+ #app .welcome h1{font-size:22px;line-height:1.3}
+ #app .welcome-actions{width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ #app .welcome-actions .btn{min-width:0;width:100%;padding:11px 8px;font-size:11px}
+ #app .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #app .card{padding:13px}
+ #app .metric-head{font-size:11px;gap:6px}
+ #app .metric-value{font-size:clamp(16px,4.5vw,21px);overflow-wrap:anywhere}
+ #app .insight-band{grid-template-columns:1fr;gap:10px;padding:13px}
+ #app .insight-item{border:0;border-bottom:1px solid rgba(255,255,255,.13);padding:5px 2px 10px}
+ #app .insight-item:last-child{border:0;padding-bottom:2px}
+ #app .insight-item small{font-size:9px}
+ #app .insight-item strong{font-size:14px}
+ #app .analytics-grid,#app .grid-main{grid-template-columns:1fr;gap:12px}
+ #app .chart-card{padding:14px 10px}
+ #app .chart-card .section-head{align-items:flex-start;gap:9px}
+ #app .chart-legend{white-space:normal;flex-wrap:wrap}
+ #app .chart-area{min-height:170px;overflow:hidden}
+ #app .chart-area svg{max-width:100%;height:auto}
+ #app .page-toolbar{align-items:stretch;flex-direction:column;gap:10px}
+ #app .page-toolbar>*{width:100%;min-width:0}
+ #app .search{width:100%;min-width:0}
+ #app .quick-actions{grid-template-columns:1fr 1fr;gap:8px}
+ #app .cash-account-grid{grid-template-columns:1fr}
+ #app .settings-form{grid-template-columns:1fr}
+ #app .settings-form button,#app .settings-form .form-message{grid-column:1}
+ #app .settings-row{align-items:stretch}
+ #app .settings-row select{width:100%}
+ #app .modal-backdrop.open{align-items:flex-start;padding:10px}
+ #app .modal{padding:17px;width:100%;max-height:calc(100dvh - 20px)}
+ #app .modal .modal-actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px;background:var(--white)}
+ #app .modal .modal-actions .btn{flex:1 1 120px}
+}
+@media(max-width:390px){
+ #app .topbar{padding:0 7px;gap:5px}
+ #app .topbar .btn{padding:7px 7px;font-size:10px}
+ #app .top-actions{gap:4px}
+ #app .content{padding-left:9px;padding-right:9px}
+ #app .cards{grid-template-columns:1fr}
+ #app .welcome-actions{grid-template-columns:1fr}
+ #app .quick-actions{grid-template-columns:1fr}
+ #app .insight-item strong{font-size:13px}
+}
