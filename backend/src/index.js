@@ -33,6 +33,10 @@ app.use("/api/*",async(c,next)=>{
   const auth=c.req.header("Authorization")||"";
   const payload=auth.startsWith("Bearer ")?await verify(auth.slice(7),c.env.JWT_SECRET):null;
   if(!payload)return json(c,{error:"Session invalide ou expirée. Veuillez vous reconnecter."},401);
+  if(!payload.sub||!payload.company)return json(c,{error:"Session invalide. Veuillez vous reconnecter."},401);
+  const identityDb=sqlFor(c.env);
+  const membership=await identityDb`SELECT 1 FROM app_users u JOIN company_members m ON m.user_id=u.id AND m.company_id=${payload.company} AND m.is_active=true WHERE u.id=${payload.sub} AND u.is_active=true LIMIT 1`;
+  if(!membership.length)return json(c,{error:"Votre compte ou votre accès à cet espace a été désactivé. Reconnectez-vous."},401);
   c.set("identity",payload);
   if(c.req.path!=="/api/auth/me"&&!c.req.path.startsWith("/api/subscription")&&!c.req.path.startsWith("/api/admin")&&!c.req.path.startsWith("/api/platform-admin")){
     const db=sqlFor(c.env);
