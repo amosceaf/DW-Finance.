@@ -9,10 +9,10 @@ async function loadApp(){try{let data=await request("/api/auth/me");const params
 function showSubscriptionLock(){
  if($("#subscription-lock-overlay"))return;
  const overlay=document.createElement("div");overlay.id="subscription-lock-overlay";
- Object.assign(overlay.style,{position:"fixed",inset:"0",zIndex:"99999",display:"grid",placeItems:"center",padding:"24px",background:"rgba(16,36,58,.56)",backdropFilter:"blur(3px)",WebkitBackdropFilter:"blur(3px)"});
- const panel=document.createElement("div");Object.assign(panel.style,{width:"min(100%,460px)",padding:"30px",borderRadius:"18px",background:"var(--surface,#fff)",color:"var(--ink,#10243A)",boxShadow:"0 22px 70px rgba(0,0,0,.25)",textAlign:"center"});
- const title=document.createElement("h2");title.textContent="Activez votre espace DW Finance";Object.assign(title.style,{font:"800 22px Manrope",margin:"0 0 10px"});
- const desc=document.createElement("p");desc.textContent="Votre interface reste accessible, mais les opérations sont verrouillées. Choisissez l’essai gratuit de 7 jours ou une formule payante pour commencer.";Object.assign(desc.style,{fontSize:"14px",lineHeight:"1.65",color:"var(--muted,#667085)",margin:"0 0 22px"});
+ Object.assign(overlay.style,{position:"fixed",top:"16px",right:"16px",zIndex:"99999",width:"min(460px,calc(100vw - 32px))",pointerEvents:"none"});
+ const panel=document.createElement("div");Object.assign(panel.style,{width:"100%",padding:"20px",borderRadius:"16px",background:"var(--surface,#fff)",color:"var(--ink,#10243A)",boxShadow:"0 16px 48px rgba(0,0,0,.2)",border:"1px solid var(--line,#e5eaf0)",pointerEvents:"auto"});
+ const title=document.createElement("h2");title.textContent="Activez votre espace DW Finance";Object.assign(title.style,{font:"800 20px Manrope",margin:"0 0 8px"});
+ const desc=document.createElement("p");desc.textContent="Votre espace reste consultable. Les opérations de gestion seront disponibles après activation de l’essai gratuit ou d’un abonnement.";Object.assign(desc.style,{fontSize:"14px",lineHeight:"1.55",color:"var(--muted,#667085)",margin:"0 0 16px"});
  const btn=document.createElement("button");btn.type="button";btn.className="btn btn-primary";btn.textContent="Choisir mon accès";btn.addEventListener("click",()=>{hideSubscriptionLock();showPage("subscription")});
  panel.append(title,desc,btn);overlay.append(panel);document.body.append(overlay);
 }
